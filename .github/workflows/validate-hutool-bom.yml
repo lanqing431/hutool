@@ -1,0 +1,24 @@
+name: Validate Hutool BOM short reads
+on:
+  push:
+    branches: ['validate/hutool-bom-read']
+permissions:
+  contents: read
+jobs:
+  core:
+    name: Hutool core test on JDK 8
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'c154506a7442c327a7ddc7cb332635e704f756d4'
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: maven
+      - run: mvn --batch-mode --no-transfer-progress -pl hutool-core -am clean test -Duser.timezone=Asia/Shanghai
